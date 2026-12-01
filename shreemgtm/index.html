@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShreemGTM | AI-Powered Go-To-Market &amp; Growth Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #060913;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      z-index: 1000;
+      padding: 16px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: transparent;
+    }
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.5px;
+    }
+    .logo-wrap img {
+      height: 55px;
+      width: auto;
+      display: block;
+      transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .logo-wrap:hover img {
+      transform: translateY(-9px) scale(1.08);
+    }
+    nav { display: flex; align-items: center; gap: 26px; }
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+      transition: color 0.2s;
+    }
+    nav a:hover, nav a.active { color: #f5b83d; }
+    .menu-btn {
+      display: none;
+      background: rgba(6, 9, 19, 0.45);
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      font-size: 1.4rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hero-video-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 460px;
+      background: #060913;
+      overflow: hidden;
+    }
+    .hero-video-section video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .outcomes-section {
+      padding: 90px 6%;
+      background: radial-gradient(circle at top center, #11182d 0%, #060913 75%);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      color: #f5b83d;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+      color: #ffffff;
+    }
+    .section-title span { color: #818cf8; }
+    .section-sub {
+      color: #94a3b8;
+      font-size: 1.05rem;
+      max-width: 720px;
+      line-height: 1.65;
+      margin-bottom: 48px;
+    }
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+    .outcome-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 18px;
+      padding: 30px 26px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .outcome-card:hover {
+      transform: translateY(-6px);
+      border-color: #6366f1;
+      box-shadow: 0 16px 36px rgba(79, 70, 229, 0.2);
+    }
+    .outcome-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: rgba(99, 102, 241, 0.16);
+      color: #f5b83d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      margin-bottom: 18px;
+    }
+    .outcome-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #f8fafc;
+    }
+    .outcome-card p {
+      font-size: 0.95rem;
+      color: #94a3b8;
+      line-height: 1.6;
+    }
+
+    footer {
+      background: #04060d;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 34px 6%;
+      text-align: center;
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+    footer a { color: #94a3b8; text-decoration: none; margin: 0 10px; }
+    footer a:hover { color: #f5b83d; }
+
+    /* Tablet & Mobile responsive video alignment */
+    @media (max-width: 1024px) {
+      .hero-video-section {
+        height: auto;
+        min-height: unset;
+        aspect-ratio: 16 / 9;
+      }
+      .hero-video-section video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+      }
+    }
+    @media (max-width: 900px) {
+      header { padding: 12px 5%; }
+      .logo-wrap img { height: 44px; }
+      .menu-btn { display: block; }
+      nav {
+        position: fixed;
+        top: 68px; right: 5%;
+        background: rgba(10, 15, 30, 0.97);
+        border: 1px solid rgba(255,255,255,0.12);
+        border-radius: 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px;
+        gap: 16px;
+        min-width: 220px;
+        display: none;
+      }
+      nav.open { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .logo-wrap img { height: 38px; }
+      .hero-video-section {
+        height: auto;
+        min-height: unset;
+        aspect-ratio: 16 / 9;
+      }
+      .outcomes-section { padding: 56px 5%; }
+    }
+
+    /* GauriAI Chat + Voice Widget (ShreemGTM Navy & Gold Theme) */
+    :root{
+      --g-bg:#0a0f1f;
+      --g-fg:#f8fafc;
+      --g-mut:#94a3b8;
+      --g-bot:#151e36;
+      --g-brand:linear-gradient(135deg,#1e293b 0%,#0f172a 100%);
+      --g-gold:#f5b83d;
+      --g-line:rgba(245,184,61,0.28);
+    }
+    #g-fab{position:fixed;right:20px;bottom:20px;width:60px;height:60px;border-radius:50%;border:0;outline:none;background:#25D366;color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,0.55);z-index:9999}
+    #g-box{position:fixed;right:20px;bottom:92px;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:var(--g-bg);color:var(--g-fg);border:1px solid var(--g-line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,0.65);overflow:hidden;font:15px/1.4 system-ui,sans-serif;z-index:9999}
+    #g-box.open{display:flex}
+    #g-head{background:var(--g-brand);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--g-line)}
+    #g-head b{flex:1;color:#f5b83d}#g-head small{opacity:.85;display:block;font-weight:400;color:#e2e8f0}
+    #g-head button{background:rgba(245,184,61,0.15);border:1px solid rgba(245,184,61,0.35);color:#f5b83d;border-radius:8px;padding:6px 10px;cursor:pointer}
+    #g-head button.on{background:var(--g-gold);color:#0f172a;font-weight:600}
+    #g-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+    .g-m{max-width:85%;padding:9px 12px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}
+    .g-bot{background:var(--g-bot);color:#f8fafc;border:1px solid rgba(255,255,255,0.08);align-self:flex-start;border-bottom-left-radius:4px}
+    .g-me{background:#f5b83d;color:#060913;font-weight:500;align-self:flex-end;border-bottom-right-radius:4px}
+    .g-card{align-self:stretch;border:2px solid var(--g-gold);border-radius:12px;padding:10px 12px;font-size:14px}
+    #g-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+    #g-chips button{border:1px solid rgba(245,184,61,0.45);color:#f5b83d;background:rgba(245,184,61,0.08);border-radius:999px;padding:5px 10px;font-size:13px;cursor:pointer}
+    #g-chips button:hover{background:#f5b83d;color:#060913}
+    #g-form{display:flex;gap:6px;padding:10px;border-top:1px solid var(--g-line)}
+    #g-in{flex:1;border:1px solid rgba(255,255,255,0.15);background:#0f172a;color:#f8fafc;border-radius:10px;padding:9px;font:inherit}
+    #g-form button{border:0;border-radius:10px;padding:0 12px;background:#f5b83d;color:#060913;font-weight:700;cursor:pointer;font-size:18px}
+    #g-mic.rec{background:#dc2626;color:#fff;animation:p 1s infinite}@keyframes p{50%{opacity:.5}}
+    .g-dots span{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:var(--g-mut);animation:p 1s infinite}
+    #g-note{font-size:11px;color:var(--g-mut);text-align:center;padding:0 10px 8px}
+  </style>
+</head>
+<body>
+
+  <header id="navbar">
+    <a href="index.html" class="logo-wrap">
+      <img src="logo.png" alt="ShreemGTM Logo" />
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+    <nav id="navMenu">
+      <a href="index.html" class="active">Home</a>
+      <a href="services.html">Services</a>
+      <a href="#gauri" data-gauri>Talk to GauriAI</a>
+      <a href="industries.html">Industries</a>
+      <a href="why-us.html">Why Us</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero-video-section">
+    <video id="heroVideo" autoplay loop playsinline>
+      <source src="promo.mp4" type="video/mp4" />
+    </video>
+  </section>
+
+  <section class="outcomes-section">
+    <div class="container">
+      <span class="section-tag">Outcome-First Growth Engineering</span>
+      <h1 class="section-title">We don’t sell services. <span>We engineer outcomes.</span></h1>
+      <p class="section-sub">
+        Traditional agencies deliver isolated tasks. ShreemGTM builds autonomous, AI-driven revenue engines that compound pipeline, visibility, and global expansion.
+      </p>
+
+      <div class="outcomes-grid">
+        <div class="outcome-card">
+          <div class="outcome-icon">⚡</div>
+          <h3>Predictable Pipeline</h3>
+          <p>AI-powered outbound and intent-driven lead generation systems engineered to convert high-value prospects consistently.</p>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-icon">🔍</div>
+          <h3>Search &amp; AI Dominance</h3>
+          <p>Next-gen SEO and Answer Engine Optimization (AEO) so your brand ranks first on Google, ChatGPT, and Perplexity.</p>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-icon">🤖</div>
+          <h3>Autonomous Workflows</h3>
+          <p>Custom AI voice/chat agents, web platforms, and CRM automations that eliminate manual bottlenecks 24/7.</p>
+        </div>
+        <div class="outcome-card">
+          <div class="outcome-icon">🌐</div>
+          <h3>Global Market Entry</h3>
+          <p>Structured go-to-market execution to launch and scale Indian &amp; global B2B brands across the US, UK, and Middle East.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 ShreemGTM. All Rights Reserved. | <a href="services.html">Services</a> <a href="industries.html">Industries</a> <a href="why-us.html">Why Us</a> <a href="contact.html">Contact</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('menuBtn').addEventListener('click', () => {
+      document.getElementById('navMenu').classList.toggle('open');
+    });
+
+    const heroVideo = document.getElementById('heroVideo');
+    let userInteracted = false;
+
+    function tryPlayVideo() {
+      heroVideo.muted = !userInteracted;
+      heroVideo.volume = 1.0;
+      const playPromise = heroVideo.play();
+      if (playPromise && playPromise.catch) {
+        playPromise.catch(() => {
+          heroVideo.muted = true;
+          heroVideo.play().catch(() => {});
+        });
+      }
+    }
+
+    const enableSoundOnInteraction = () => {
+      userInteracted = true;
+      heroVideo.muted = false;
+      heroVideo.volume = 1.0;
+      if (heroVideo.paused) {
+        heroVideo.play().catch(() => {});
+      }
+      ['click', 'touchstart', 'keydown'].forEach(ev => {
+        document.removeEventListener(ev, enableSoundOnInteraction);
+      });
+    };
+
+    ['click', 'touchstart', 'keydown'].forEach(ev => {
+      document.addEventListener(ev, enableSoundOnInteraction, { once: true });
+    });
+
+    const videoObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          tryPlayVideo();
+        } else {
+          heroVideo.pause();
+        }
+      });
+    }, { threshold: 0.25 });
+
+    videoObserver.observe(heroVideo);
+    tryPlayVideo();
+  </script>
+
+  <!-- GauriAI chat + voice widget -->
+  <button id="g-fab" aria-label="Chat with GauriAI">💬</button>
+  <div id="g-box" role="dialog" aria-label="GauriAI, ShreemGTM AI assistant">
+    <div id="g-head"><b>GauriAI<small>ShreemGTM AI Growth Strategist</small></b>
+      <button id="g-voice" title="Hands-free voice mode">🔊 Voice</button><button id="g-x" aria-label="Close">✕</button></div>
+    <div id="g-log" aria-live="polite"></div>
+    <div id="g-chips"></div>
+    <form id="g-form"><input id="g-in" placeholder="Type your message…" autocomplete="off" maxlength="800">
+      <button type="button" id="g-mic" title="Speak" aria-label="Speak">🎤</button><button type="submit" aria-label="Send">➤</button></form>
+    <div id="g-note">By chatting you agree we may use your details to contact you about ShreemGTM services.</div>
+  </div>
+
+  <script>
+  (() => {
+  const API = "https://api.shreemgtm.co.in/api/chat";
+  const $ = id => document.getElementById(id);
+  const log = $("g-log"), input = $("g-in");
+  let sid; try { sid = localStorage.gsid || (localStorage.gsid = crypto.randomUUID()); } catch { sid = crypto.randomUUID(); }
+  let voiceMode = false, busy = false, started = false, rec = null, speaking = false;
+
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) $("g-mic").style.display = $("g-voice").style.display = "none";
+  const CHIPS = ["AI lead generation","SEO & AEO","AI web & software","Global sales expansion","Book a strategy call"];
+
+  function add(txt, cls) { const d = document.createElement("div"); d.className = "g-m " + cls; d.textContent = txt; log.append(d); log.scrollTop = log.scrollHeight; return d; }
+  function chips(list) { const c = $("g-chips"); c.replaceChildren(); list.forEach(t => { const b = document.createElement("button"); b.textContent = t; b.onclick = () => send(t); c.append(b); }); }
+
+  function speak(text, then) {
+    if (!voiceMode || !window.speechSynthesis) return then && then();
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "en-IN"; u.rate = 1.03;
+    const v = speechSynthesis.getVoices().find(v => /en-IN/.test(v.lang) && /female|neerja|heera|veena|google/i.test(v.name)); if (v) u.voice = v;
+    speaking = true; u.onend = u.onerror = () => { speaking = false; then && then(); }; speechSynthesis.speak(u);
+  }
+  function listen() {
+    if (!SR || busy || speaking) return;
+    rec = new SR(); rec.lang = "en-IN"; rec.interimResults = false; rec.maxAlternatives = 1;
+    rec.onstart = () => $("g-mic").classList.add("rec");
+    rec.onresult = e => send(e.results[0][0].transcript, "voice");
+    rec.onend = () => { $("g-mic").classList.remove("rec"); if (voiceMode && !busy && !speaking && !started_dead) setTimeout(listen, 300); };
+    rec.onerror = () => {}; try { rec.start(); } catch {}
+  }
+  let started_dead = false;
+
+  async function send(text, channel) {
+    text = (text || "").trim(); if (!text || busy) return;
+    busy = true; input.value = ""; chips([]); add(text, "g-me");
+    const typing = add("", "g-bot"); typing.innerHTML = '<span class="g-dots"><span></span><span></span><span></span></span>';
+    try {
+      const r = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ session_id: sid, message: text, channel: channel || (voiceMode ? "voice" : "chat") }) });
+      if (!r.ok) throw 0; const j = await r.json();
+      typing.textContent = j.reply;
+      if (j.booking) { const c = document.createElement("div"); c.className = "g-m g-card";
+        c.textContent = "✅ Strategy call confirmed: " + j.booking.when + (j.booking.mailed ? ". Invite sent to " + j.booking.email : ""); log.append(c); started_dead = false; }
+      log.scrollTop = log.scrollHeight; busy = false; speak(j.reply, () => voiceMode && listen());
+    } catch { typing.textContent = "Sorry, I'm having trouble connecting. Please email hello@shreemgtm.co.in and we'll reach out."; busy = false; }
+  }
+
+  function open() { $("g-box").classList.add("open"); $("g-fab").style.display = "none";
+    if (!started) { started = true; add("Hi, I'm GauriAI from ShreemGTM! What would you like to grow: leads, search visibility, your product, or global sales?", "g-bot"); chips(CHIPS); } input.focus(); }
+  $("g-fab").onclick = open;
+  $("g-x").onclick = () => { $("g-box").classList.remove("open"); $("g-fab").style.display = ""; voiceMode = false; $("g-voice").classList.remove("on"); speechSynthesis.cancel(); rec && rec.abort(); };
+  $("g-form").onsubmit = e => { e.preventDefault(); send(input.value); };
+  $("g-mic").onclick = () => { voiceMode = true; $("g-voice").classList.add("on"); listen(); };
+  $("g-voice").onclick = () => { voiceMode = !voiceMode; $("g-voice").classList.toggle("on", voiceMode);
+    if (voiceMode) { speak("Voice mode on. I'm listening.", listen); } else { speechSynthesis.cancel(); rec && rec.abort(); } };
+  document.querySelectorAll('[data-gauri],a[href="#gauri"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); open(); }));
+  })();
+  </script>
+</body>
+</html>
