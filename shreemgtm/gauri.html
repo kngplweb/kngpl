@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GauriAI — AI Agent | ShreemGTM</title>
+  <style>
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; 
+    }
+    body { 
+      background-color: #030712; 
+      color: #f8fafc; 
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex; 
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+    }
+    .agent-wrapper {
+      width: 100%;
+      max-width: 520px;
+      background-color: #0f172a;
+      border: 1px solid rgba(245, 184, 61, 0.35);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      background: #0a0f1f;
+      border-bottom: 1px solid rgba(245, 184, 61, 0.22);
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .back-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.06);
+      transition: 0.2s;
+    }
+    .back-link:hover {
+      color: #f5b83d;
+      background: rgba(245, 184, 61, 0.14);
+    }
+    .brand-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f5b83d;
+      letter-spacing: 0.6px;
+    }
+    .status-badge {
+      font-size: 11px;
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .iframe-stage {
+      position: relative;
+      width: 100%;
+      height: 560px;
+      background: #030712;
+      overflow: hidden;
+    }
+    .iframe-stage iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    @media (max-width: 600px) {
+      body { padding: 0; }
+      .agent-wrapper { border-radius: 0; min-height: 100dvh; border: none; }
+      .iframe-stage { height: calc(100dvh - 54px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="agent-wrapper">
+    <div class="header-bar">
+      <div class="brand-left">
+        <a href="index.html" class="back-link">← Home</a>
+        <span class="brand-title">GAURIAI • SHREEMGTM AI ASSISTANT</span>
+      </div>
+      <span class="status-badge">● Live Voice Agent</span>
+    </div>
+    <div class="iframe-stage">
+      <iframe 
+        id="gauriAvatarFrame"
+        src="https://create-simli-app-elevenlabs-main.vercel.app" 
+        title="GauriAI Assistant" 
+        allow="camera *; microphone *; autoplay *; clipboard-read *; clipboard-write *; encrypted-media *; fullscreen *" 
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+</body>
+</html>
