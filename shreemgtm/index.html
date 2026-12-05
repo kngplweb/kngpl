@@ -8,10 +8,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Inter', sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: #060913;
       color: #f8fafc;
       overflow-x: hidden;
@@ -21,11 +21,15 @@
       position: fixed;
       top: 0; left: 0; width: 100%;
       z-index: 1000;
-      padding: 16px 5%;
+      padding: 8px 5%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: transparent;
+      gap: 10px;
+      background: #11182d;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: none;
     }
     .logo-wrap {
       display: flex;
@@ -36,35 +40,40 @@
       font-weight: 800;
       font-size: 1.2rem;
       letter-spacing: 0.5px;
+      flex-shrink: 0;
     }
     .logo-wrap img {
       height: 55px;
       width: auto;
+      max-width: 100%;
       display: block;
       transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
     .logo-wrap:hover img {
-      transform: translateY(-9px) scale(1.08);
+      transform: translateY(-2px) scale(1.03);
     }
-    nav { display: flex; align-items: center; gap: 26px; }
+    nav { display: flex; align-items: center; gap: 22px; }
     nav a {
       color: #ffffff;
       text-decoration: none;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       font-weight: 600;
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
       transition: color 0.2s;
+      white-space: nowrap;
     }
     nav a:hover, nav a.active { color: #f5b83d; }
     .menu-btn {
       display: none;
-      background: rgba(6, 9, 19, 0.45);
+      background: #11182d;
       border: 1px solid rgba(255,255,255,0.35);
       color: #fff;
-      font-size: 1.4rem;
+      font-size: 1.25rem;
       padding: 4px 10px;
       border-radius: 8px;
       cursor: pointer;
+      flex-shrink: 0;
+      line-height: 1;
     }
 
     .hero-video-section {
@@ -81,6 +90,19 @@
       object-fit: cover;
       object-position: center top;
       display: block;
+    }
+    .video-sanskrit-logo {
+      position: absolute;
+      top: 84px;
+      right: 28px;
+      z-index: 10;
+      pointer-events: none;
+    }
+    .video-sanskrit-logo img {
+      height: 46px;
+      width: auto;
+      display: block;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.75));
     }
 
     .outcomes-section {
@@ -154,12 +176,16 @@
     }
 
     footer {
-      background: #04060d;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      padding: 34px 6%;
+      background: #11182d;
+      border-top: none;
+      padding: 16px 6%;
       text-align: center;
-      color: #64748b;
+      color: #94a3b8;
       font-size: 0.9rem;
+    }
+    footer p {
+      text-align: center;
+      margin: 0 auto;
     }
     footer a { color: #94a3b8; text-decoration: none; margin: 0 10px; }
     footer a:hover { color: #f5b83d; }
@@ -168,7 +194,7 @@
     @media (max-width: 1024px) {
       .hero-video-section {
         height: auto;
-        min-height: unset;
+        min-height: 210px;
         aspect-ratio: 16 / 9;
       }
       .hero-video-section video {
@@ -177,34 +203,56 @@
         object-fit: cover;
         object-position: center center;
       }
+      .video-sanskrit-logo {
+        top: 14px;
+        right: 16px;
+      }
+      .video-sanskrit-logo img {
+        height: 34px;
+      }
     }
     @media (max-width: 900px) {
-      header { padding: 12px 5%; }
-      .logo-wrap img { height: 44px; }
-      .menu-btn { display: block; }
+      header { padding: 8px 4%; background: #11182d; }
+      .logo-wrap img { height: 42px; }
+      .menu-btn { display: block; font-size: 1.15rem; padding: 4px 8px; }
       nav {
         position: fixed;
-        top: 68px; right: 5%;
-        background: rgba(10, 15, 30, 0.97);
-        border: 1px solid rgba(255,255,255,0.12);
+        top: 60px; right: 4%;
+        background: #11182d;
+        border: 1px solid rgba(255,255,255,0.14);
         border-radius: 16px;
         flex-direction: column;
         align-items: flex-start;
-        padding: 20px;
-        gap: 16px;
-        min-width: 220px;
+        padding: 16px;
+        gap: 14px;
+        min-width: 200px;
         display: none;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
       }
       nav.open { display: flex; }
+      .hero-video-section { margin-top: 58px; }
     }
     @media (max-width: 600px) {
-      .logo-wrap img { height: 38px; }
+      header { padding: 7px 4%; }
+      .logo-wrap img { height: 36px; }
       .hero-video-section {
         height: auto;
-        min-height: unset;
+        min-height: 190px;
         aspect-ratio: 16 / 9;
+        margin-top: 52px;
       }
-      .outcomes-section { padding: 56px 5%; }
+      .video-sanskrit-logo {
+        top: 10px;
+        right: 12px;
+      }
+      .video-sanskrit-logo img {
+        height: 26px;
+      }
+      .outcomes-section { padding: 48px 5%; }
+      .section-sub { margin-bottom: 28px; font-size: 0.96rem; }
+      .outcome-card { padding: 22px 18px; }
+      footer { padding: 10px 4%; font-size: 12px; }
+      #g-fab { width: 46px; height: 46px; font-size: 22px; right: 12px; bottom: 12px; }
     }
 
     /* GauriAI Chat + Voice Widget (ShreemGTM Navy & Gold Theme) */
@@ -221,7 +269,8 @@
     #g-box{position:fixed;right:20px;bottom:92px;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:var(--g-bg);color:var(--g-fg);border:1px solid var(--g-line);border-radius:16px;box-shadow:0 12px 40px rgba(0,0,0,0.65);overflow:hidden;font:15px/1.4 system-ui,sans-serif;z-index:9999}
     #g-box.open{display:flex}
     #g-head{background:var(--g-brand);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--g-line)}
-    #g-head b{flex:1;color:#f5b83d}#g-head small{opacity:.85;display:block;font-weight:400;color:#e2e8f0}
+    #g-head-logo{height:28px;width:auto;max-width:110px;object-fit:contain;border-radius:6px;display:block;flex-shrink:0}
+    .g-head-spacer{flex:1}
     #g-head button{background:rgba(245,184,61,0.15);border:1px solid rgba(245,184,61,0.35);color:#f5b83d;border-radius:8px;padding:6px 10px;cursor:pointer}
     #g-head button.on{background:var(--g-gold);color:#0f172a;font-weight:600}
     #g-log{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
@@ -244,7 +293,7 @@
 
   <header id="navbar">
     <a href="index.html" class="logo-wrap">
-      <img src="logo.png" alt="ShreemGTM Logo" />
+      <img src="logo1.png" alt="ShreemGTM Logo" />
     </a>
     <button class="menu-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
     <nav id="navMenu">
@@ -258,9 +307,12 @@
   </header>
 
   <section class="hero-video-section">
-    <video id="heroVideo" autoplay loop playsinline>
-      <source src="promo.mp4" type="video/mp4" />
+    <video id="heroVideo" autoplay loop playsinline controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false;">
+      <source src="promo1.mp4" type="video/mp4" />
     </video>
+    <div class="video-sanskrit-logo">
+      <img src="logo2.png" alt="ShreemGTM Sanskrit Logo" />
+    </div>
   </section>
 
   <section class="outcomes-section">
@@ -297,7 +349,7 @@
   </section>
 
   <footer>
-    <p>© 2026 ShreemGTM. All Rights Reserved. | <a href="services.html">Services</a> <a href="industries.html">Industries</a> <a href="why-us.html">Why Us</a> <a href="contact.html">Contact</a></p>
+    <p>© 2026 ShreemGTM. All Rights Reserved.</p>
   </footer>
 
   <script>
@@ -306,6 +358,8 @@
     });
 
     const heroVideo = document.getElementById('heroVideo');
+    heroVideo.addEventListener('contextmenu', (e) => e.preventDefault());
+    heroVideo.addEventListener('dragstart', (e) => e.preventDefault());
     let userInteracted = false;
 
     function tryPlayVideo() {
@@ -353,7 +407,7 @@
   <!-- GauriAI chat + voice widget -->
   <button id="g-fab" aria-label="Chat with GauriAI">💬</button>
   <div id="g-box" role="dialog" aria-label="GauriAI, ShreemGTM AI assistant">
-    <div id="g-head"><b>GauriAI<small>ShreemGTM AI Growth Strategist</small></b>
+    <div id="g-head"><img src="gaurilogo1.png" alt="GauriAI" id="g-head-logo" /><span class="g-head-spacer"></span>
       <button id="g-voice" title="Hands-free voice mode">🔊 Voice</button><button id="g-x" aria-label="Close">✕</button></div>
     <div id="g-log" aria-live="polite"></div>
     <div id="g-chips"></div>
