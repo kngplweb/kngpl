@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GauriAI — AI Agent | ShreemGTM</title>
+  <title>GauriAI — AI Agent</title>
   <style>
-    * { 
+    *, *::before, *::after { 
       box-sizing: border-box; 
       margin: 0; 
       padding: 0; 
@@ -31,40 +31,53 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      transition: all 0.25s ease;
+    }
+    .agent-wrapper.minimized .iframe-stage {
+      display: none;
+    }
+    .agent-wrapper.minimized {
+      max-width: 360px;
+    }
+    .agent-wrapper.closed {
+      display: none;
     }
     .header-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 14px 18px;
+      padding: 12px 16px;
       background: #0a0f1f;
       border-bottom: 1px solid rgba(245, 184, 61, 0.22);
     }
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: flex-start;
+      gap: 8px;
+      min-width: 0;
     }
-    .back-link {
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 4px 8px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.06);
-      transition: 0.2s;
+    .gauri-logo-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-width: 0;
     }
-    .back-link:hover {
-      color: #f5b83d;
-      background: rgba(245, 184, 61, 0.14);
+    .gauri-logo-img {
+      height: 28px;
+      width: auto;
+      max-width: 110px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+      flex-shrink: 0;
     }
-    .brand-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: #f5b83d;
-      letter-spacing: 0.6px;
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
     .status-badge {
       font-size: 11px;
@@ -75,6 +88,38 @@
       border-radius: 20px;
       font-weight: 600;
       white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .window-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .win-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s ease;
+    }
+    .win-btn:hover {
+      background: rgba(245, 184, 61, 0.18);
+      border-color: rgba(245, 184, 61, 0.45);
+      color: #f5b83d;
+    }
+    .win-btn.close-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: rgba(239, 68, 68, 0.5);
+      color: #f87171;
     }
     .iframe-stage {
       position: relative;
@@ -89,23 +134,57 @@
       border: none;
       display: block;
     }
+    .reopen-chat-btn {
+      display: none;
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 9999;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(245, 184, 61, 0.45);
+      background: #0f172a;
+      color: #f5b83d;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+      transition: 0.2s ease;
+    }
+    .reopen-chat-btn.visible {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .reopen-chat-btn:hover {
+      background: #1e293b;
+    }
     @media (max-width: 600px) {
       body { padding: 0; }
       .agent-wrapper { border-radius: 0; min-height: 100dvh; border: none; }
+      .agent-wrapper.minimized { min-height: auto; max-width: 100%; }
+      .gauri-logo-img { height: 24px; max-width: 88px; }
       .iframe-stage { height: calc(100dvh - 54px); }
     }
   </style>
 </head>
 <body>
-  <div class="agent-wrapper">
+  <div class="agent-wrapper" id="gauriAgentWrapper">
     <div class="header-bar">
       <div class="brand-left">
-        <a href="index.html" class="back-link">← Home</a>
-        <span class="brand-title">GAURIAI • SHREEMGTM AI ASSISTANT</span>
+        <div class="gauri-logo-wrap">
+          <img src="gaurilogo1.png" alt="GauriAI Logo" class="gauri-logo-img" />
+        </div>
       </div>
-      <span class="status-badge">● Live Voice Agent</span>
+      <div class="header-right">
+        <span class="status-badge">● Live Voice Agent</span>
+        <div class="window-controls">
+          <button type="button" class="win-btn" id="minimizeChatBtn" title="Minimize Chat" aria-label="Minimize Chat">−</button>
+          <button type="button" class="win-btn close-btn" id="closeChatBtn" title="Close Chat" aria-label="Close Chat">×</button>
+        </div>
+      </div>
     </div>
-    <div class="iframe-stage">
+    <div class="iframe-stage" id="gauriIframeStage">
       <iframe 
         id="gauriAvatarFrame"
         src="https://create-simli-app-elevenlabs-main.vercel.app" 
@@ -115,5 +194,85 @@
       </iframe>
     </div>
   </div>
+
+  <button type="button" class="reopen-chat-btn" id="reopenChatBtn" title="Open GauriAI Chat">
+    <span>●</span>
+    <span>Open GauriAI</span>
+  </button>
+
+  <script>
+    (function () {
+      const wrapper = document.getElementById('gauriAgentWrapper');
+      const minimizeBtn = document.getElementById('minimizeChatBtn');
+      const closeBtn = document.getElementById('closeChatBtn');
+      const reopenBtn = document.getElementById('reopenChatBtn');
+      const iframeEl = document.getElementById('gauriAvatarFrame');
+
+      function detectSource() {
+        const params = new URLSearchParams(window.location.search);
+        const utmSource = params.get('utm_source') || params.get('source');
+        if (utmSource) return `GauriAI Chat (${utmSource})`;
+
+        const ref = document.referrer || '';
+        if (!ref) return 'GauriAI Chat (Direct)';
+        try {
+          const refHost = new URL(ref).hostname.toLowerCase();
+          if (refHost.includes('shreemgtm.co.in')) return 'GauriAI Chat (Internal Navigation)';
+          return `GauriAI Chat (${refHost})`;
+        } catch (e) {
+          return 'GauriAI Chat (Referral)';
+        }
+      }
+
+      const gauriTrackingContext = {
+        source: detectSource(),
+        page_url: window.location.href,
+        ip_address: 'Unavailable'
+      };
+      window.gauriTrackingContext = gauriTrackingContext;
+
+      fetch('https://api.ipify.org?format=json')
+        .then(res => res.ok ? res.json() : null)
+        .then(data => {
+          if (data && data.ip) {
+            gauriTrackingContext.ip_address = data.ip;
+            window.gauriTrackingContext = gauriTrackingContext;
+          }
+        })
+        .catch(() => {});
+
+      if (iframeEl) {
+        iframeEl.addEventListener('load', function () {
+          try {
+            iframeEl.contentWindow.postMessage({
+              type: 'GAURI_TRACKING_CONTEXT',
+              tracking: gauriTrackingContext
+            }, '*');
+          } catch (e) {}
+        });
+      }
+
+      if (!wrapper || !minimizeBtn || !closeBtn || !reopenBtn) return;
+
+      minimizeBtn.addEventListener('click', function () {
+        const isMinimized = wrapper.classList.toggle('minimized');
+        minimizeBtn.textContent = isMinimized ? '+' : '−';
+        minimizeBtn.title = isMinimized ? 'Expand Chat' : 'Minimize Chat';
+        minimizeBtn.setAttribute('aria-label', isMinimized ? 'Expand Chat' : 'Minimize Chat');
+      });
+
+      closeBtn.addEventListener('click', function () {
+        wrapper.classList.add('closed');
+        wrapper.classList.remove('minimized');
+        minimizeBtn.textContent = '−';
+        reopenBtn.classList.add('visible');
+      });
+
+      reopenBtn.addEventListener('click', function () {
+        wrapper.classList.remove('closed');
+        reopenBtn.classList.remove('visible');
+      });
+    })();
+  </script>
 </body>
 </html>

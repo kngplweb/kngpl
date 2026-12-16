@@ -1,0 +1,22 @@
+[
+    {
+        "id": 40,
+        "name": "Anu",
+        "contact_name": "Anu",
+        "partner_name": "sssss",
+        "email_from": "vemulaanu44@gmail.com",
+        "phone": "",
+        "service": "ShreemCRM Signup",
+        "source": "shreemcrm-signup",
+        "preferred_slot": "",
+        "notes": "Source: shreemcrm-signup",
+        "ip_address": "2405:201:c406:c019:edd1:cec0:ef0:46e1",
+        "page_url": "https:\/\/shreemgtm.co.in\/contact.html",
+        "odoo_synced": true,
+        "odoo_error": null,
+        "user_created": false,
+        "odoo_user_id": 11,
+        "user_error": "User already exists in Odoo",
+        "created_at": "2026-12-16 14:21:15"
+    }
+]
